@@ -1,5 +1,5 @@
 <a href="https://github.com/Yuhribrp">
-  <img src="./assets/banner-v3.svg" alt="Yuhri Benaion — Backend Software Engineer" width="100%" />
+  <img src="./assets/banner-v4.svg" alt="Yuhri Benaion — Backend Software Engineer" width="100%" />
 </a>
 
 <br />
@@ -9,7 +9,7 @@ class Yuhri < SoftwareEngineer
   def initialize
     @based_in  = "Rio de Janeiro, Brazil"
     @focus     = %i[backend apis architecture data system_design]
-    @daily     = %w[Ruby Rails Go]
+    @daily     = %w[Ruby Go]
     @exploring = %w[Rust]
     @editor    = "Neovim" # btw
     @ade       = "Orca"
