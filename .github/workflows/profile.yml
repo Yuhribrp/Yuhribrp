@@ -1,0 +1,52 @@
+name: Profile assets
+
+on:
+  schedule:
+    - cron: "23 */6 * * *" # every 6 hours
+  push:
+    branches: [main]
+    paths: [".github/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-assets
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      # METRICS_TOKEN (optional): a fine-grained PAT so private repos count
+      # towards languages. Falls back to the workflow token.
+      - name: Generate cards
+        run: ruby .github/scripts/generate.rb dist
+        env:
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_LOGIN: ${{ github.repository_owner }}
+
+      - name: Generate snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-dark.svg?palette=github-dark&color_snake=#bb9af7&color_dots=#1f2335,#2e3c64,#3d59a1,#7aa2f7,#7dcfff
+            dist/snake-light.svg?color_snake=#7847bd&color_dots=#ebedf0,#c8d3f5,#9aa5ce,#5a6fc0,#34548a
+
+      - name: Publish to output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+          commit_message: "chore: refresh profile assets"
+          keep_history: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
