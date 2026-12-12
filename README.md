@@ -8,10 +8,12 @@
 class Yuhri < SoftwareEngineer
   def initialize
     @based_in  = "Rio de Janeiro, Brazil"
-    @focus     = %i[backend apis system_design]
+    @focus     = %i[backend apis architecture data system_design]
     @daily     = %w[Ruby Rails Go]
     @exploring = %w[Rust]
     @editor    = "Neovim" # btw
+    @ade       = "Orca"
+    @os        = ["macOS", "Arch Linux", "Ubuntu"]
   end
 
   def motto = "Make it work, make it right, make it fast."
