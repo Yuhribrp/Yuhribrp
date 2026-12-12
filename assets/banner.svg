@@ -9,7 +9,7 @@
     .orb1 { animation: drift1 14s ease-in-out infinite alternate; }
     .orb2 { animation: drift2 18s ease-in-out infinite alternate; }
     .type { clip-path: inset(0 100% 0 0); animation: type 1.6s steps(38) 1.1s forwards; }
-    @keyframes fade  { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+    @keyframes fade  { from { opacity: 0 } to { opacity: 1 } }
     @keyframes blink { 50% { opacity: 0 } }
     @keyframes type  { to { clip-path: inset(0 0 0 0) } }
     @keyframes drift1 { to { transform: translate(-70px, 30px) } }
