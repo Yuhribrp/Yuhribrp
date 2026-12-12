@@ -1,5 +1,5 @@
 <a href="https://github.com/Yuhribrp">
-  <img src="./assets/banner-v4.svg" alt="Yuhri Benaion — Backend Software Engineer" width="100%" />
+  <img src="./assets/banner-v5.svg" alt="Yuhri Benaion — Software Engineer" width="100%" />
 </a>
 
 <br />
